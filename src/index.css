@@ -1,0 +1,30 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f7f8fa;
+  color: #222;
+}
+.open-shifts-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.new-shift-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.new-shift-form-wrapper {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}

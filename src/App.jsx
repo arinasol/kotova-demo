@@ -1,102 +1,58 @@
-
-import { useEffect, useState } from "react";
-
+import { useState } from "react";
+import { useShifts } from "./hooks/useShifts";
 import CalendarAddModal from "./components/CalendarAddModal";
 import OpenShifts from "./components/OpenShifts";
 import ShiftDetails from "./components/ShiftDetails";
 import ShiftForm from "./components/ShiftForm";
 import WeeklyCalendar from "./components/WeeklyCalendar";
 
-import { hasShiftConflict } from "./utils/shiftUtils";
-import { loadShifts, saveShifts } from "./utils/storage";
 
 import "./App.css";
 
 function App() {
   const [activeTab, setActiveTab] = useState("schedule");
-  const [shifts, setShifts] = useState(loadShifts);
-
+  const {
+    shifts,
+    addOpenShift,
+    addEmployeeShift,
+    assignShift,
+    unassignShift,
+  } = useShifts();
   const [selectedCell, setSelectedCell] = useState(null);
   const [selectedShiftId, setSelectedShiftId] = useState(null);
   const [showShiftForm, setShowShiftForm] = useState(false);
 
-  // Save shifts whenever they change
-  useEffect(() => {
-    saveShifts(shifts);
-  }, [shifts]);
-
-  // Create a shift without an employee
   function handleAddOpenShift(newShift) {
-    setShifts((previous) => [
-      ...previous,
-      { ...newShift, employeeId: null },
-    ]);
+    const success = addOpenShift(newShift);
 
-    setShowShiftForm(false);
-    return true;
+    if (success) {
+      setShowShiftForm(false);
+    }
+
+    return success;
   }
 
-  // Create a shift for the selected calendar employee
   function handleAddEmployeeShift(newShift) {
     if (!selectedCell) return false;
 
-    const employeeId = selectedCell.employeeId;
+    const success = addEmployeeShift(
+      newShift,
+      selectedCell.employeeId
+    );
 
-    const shiftToAdd = {
-      ...newShift,
-      employeeId,
-    };
-
-    if (hasShiftConflict(shifts, employeeId, shiftToAdd)) {
-      alert("Työntekijällä on jo vuoro valittuna ajankohtana.");
-      return false;
+    if (success) {
+      setSelectedCell(null);
     }
 
-    setShifts((previous) => [
-      ...previous,
-      shiftToAdd,
-    ]);
-
-    setSelectedCell(null);
-    return true;
+    return success;
   }
 
-  // Assign an existing open shift to an employee
   function handleAssignShift(shiftId, employeeId) {
-    const shiftToAssign = shifts.find(
-      (shift) => shift.id === shiftId
-    );
-
-    if (!shiftToAssign || shiftToAssign.employeeId !== null) {
-      return false;
-    }
-
-    if (hasShiftConflict(shifts, employeeId, shiftToAssign)) {
-      alert("Työntekijällä on jo vuoro valittuna ajankohtana.");
-      return false;
-    }
-
-    setShifts((previous) =>
-      previous.map((shift) =>
-        shift.id === shiftId
-          ? { ...shift, employeeId }
-          : shift
-      )
-    );
-
-    return true;
+    return assignShift(shiftId, employeeId);
   }
 
-  // Remove employee assignment without deleting the shift
   function handleUnassignShift(shiftId) {
-    setShifts((previous) =>
-      previous.map((shift) =>
-        shift.id === shiftId
-          ? { ...shift, employeeId: null }
-          : shift
-      )
-    );
-
+    unassignShift(shiftId);
     setSelectedShiftId(null);
   }
 

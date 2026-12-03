@@ -31,17 +31,6 @@ function CalendarAddModal({
     );
 
   function handleAssign(shift) {
-    if (
-      hasShiftConflict(
-        shifts,
-        selectedEmployeeId,
-        shift
-      )
-    ) {
-      alert("Työntekijällä on jo vuoro valittuna ajankohtana.");
-      return;
-    }
-
     const success = onAssignShift(
       shift.id,
       selectedEmployeeId

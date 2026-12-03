@@ -31,7 +31,7 @@ header p {
 
 .shift-card h3 {
   margin: 0 0 12px;
-  color: #166534;
+  color: #07134f;
 }
 
 .shift-card p {
@@ -58,13 +58,13 @@ header p {
 }
 
 .tabs button.active {
-  color: #166534;
-  border-bottom-color: #166534;
+  color: #07134f;
+  border-bottom-color: #07134f;
   font-weight: 600;
 }
 
 .tabs button:hover {
-  color: #166534;
+  color: #07134f;
 }
 
 .form-section {
@@ -112,7 +112,7 @@ header p {
   padding: 12px 20px;
   border: none;
   border-radius: 8px;
-  background: #166534;
+  background: #07134f;
   color: white;
   font: inherit;
   font-weight: 600;
@@ -120,7 +120,7 @@ header p {
 }
 
 .primary-button:hover {
-  background: #14532d;
+  background: #111f6c;
 }
 
 @media (max-width: 500px) {
@@ -242,8 +242,8 @@ header p {
   height: 30px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #dcfce7;
-  color: #166534;
+  background: #e9edff;
+  color: #07134f;
 }
 
 .calendar-cell {
@@ -274,10 +274,10 @@ header p {
   margin: 0;
   padding: 10px 8px;
 
-  border: 1px solid #bbf7d0;
+  border: 1px solid #cbd5ff;
   border-radius: 8px;
-  background: #dcfce7;
-  color: #166534;
+  background: #e9edff;
+  color: #07134f;
 
   text-align: left;
   font-family: inherit;
@@ -303,12 +303,12 @@ header p {
 }
 
 .calendar-shift:hover {
-  background: #bbf7d0;
-  border-color: #86efac;
+  background: #cbd5ff;
+  border-color: #8fa2f4;
 }
 
 .calendar-shift:focus-visible {
-  outline: 2px solid #166534;
+  outline: 2px solid #07134f;
   outline-offset: 2px;
 }
 
@@ -354,9 +354,9 @@ header p {
 
 .calendar-add-button:hover,
 .calendar-add-button:focus-visible {
-  border-color: #86efac;
-  background: #f0fdf4;
-  color: #166534;
+  border-color: #8fa2f4;
+  background: #f1f4ff;
+  color: #07134f;
   opacity: 1;
 }
 
@@ -615,8 +615,8 @@ header p {
 .shift-status {
   padding: 6px 12px;
   border-radius: 20px;
-  background: #dcfce7;
-  color: #166534;
+  background: #e9edff;
+  color: #07134f;
   font-size: 12px;
   font-weight: 600;
 }
@@ -657,7 +657,7 @@ header p {
 }
 
 .shift-details-grid a {
-  color: #166534;
+  color: #07134f;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -748,8 +748,8 @@ header p {
 }
 
 .calendar-add-tabs button.active {
-  color: #166534;
-  border-bottom-color: #166534;
+  color: #07134f;
+  border-bottom-color: #07134f;
   font-weight: 600;
 }
 

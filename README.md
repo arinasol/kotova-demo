@@ -1,16 +1,56 @@
-# React + Vite
+# Kotova Planner
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-Vitest-6E9F18?logo=vitest&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Demo-blue)
 
-Currently, two official plugins are available:
+Pieni React-sovellus siivousyrityksen työvuorojen suunnitteluun. Toteutettu Kotova:n Software Developer Trainee-ennakkotehtävää varten.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Demo:** https://kotova-demo-omega.vercel.app/
 
-## React Compiler
+## Mitä sovelluksella voi tehdä?
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Tarkastella työntekijöiden vuoroja viikkokalenterissa.
+- Luoda uuden siivousvuoron asiakastietoineen.
+- Jättää vuoron avoimeksi ja antaa sen työntekijälle myöhemmin.
+- Hakea, suodattaa ja järjestää avoimia vuoroja.
+- Avata vuoron tarkemmat tiedot ja poistaa työntekijän vuorosta.
+- Estää päällekkäiset vuorot samalle työntekijälle.
 
-## Expanding the ESLint configuration
+Vuorot tallennetaan selaimen localStorageen, joten ne säilyvät myös sivun päivityksen jälkeen.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Kokeile demoa
+
+1. Luo uusi vuoro **Avoimet vuorot** -välilehdellä.
+2. Siirry kalenteriin ja lisää vuoro työntekijälle.
+3. Kokeile lisätä samalle työntekijälle toinen vuoro samaan aikaan. Sovellus estää päällekkäisen varauksen.
+
+Demossa käytetään vain kuvitteellisia asiakas- ja työntekijätietoja.
+
+## Kuvakaappaukset
+
+### Kalenterinäkymä
+
+![Kalenterinäkymä](./kalenteri.png)
+### Uuden vuoron lisääminen
+
+![Uuden vuoron lisääminen](./lisaa_vuoro.png)
+
+## Käynnistäminen
+
+```bash
+npm install
+npm run dev
+```
+
+Testit:
+
+```bash
+npm run test -- --run
+```
+
+## Rajoitukset
+
+Sovellus toimii vain selaimessa. Siinä ei ole backendia, tietokantaa tai kirjautumista. Tiedot tallennetaan paikallisesti, eivätkä ne siirry käyttäjien välillä.
